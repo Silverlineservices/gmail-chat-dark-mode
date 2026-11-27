@@ -12,7 +12,7 @@ This extension detects the embedded Chat conversation iframe and converts its br
 
 | Before (Default Gmail Dark Theme) | After (With Extension Enabled) |
 | :---: | :---: |
-| ![Before](images/before.jpg) | ![After](images/after.jpg |
+| ![Before](images/before.jpg) | ![After](images/after.jpg) |
 
 ## Features
 
@@ -26,3 +26,7 @@ This extension detects the embedded Chat conversation iframe and converts its br
 1. Download or clone this repository:
    ```bash
    git clone [https://github.com/](https://github.com/)<your-username>/gmail-chat-dark-mode.git
+
+## Installation Via Chrome Store - Free, no tracking same source code as here, 100% local css.
+
+1. Head over to the Google Chrome Store and search "gmail-chat-dark-mode"
