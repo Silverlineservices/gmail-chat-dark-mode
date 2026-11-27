@@ -12,7 +12,7 @@ This extension detects the embedded Chat conversation iframe and converts its br
 
 | Before (Default Gmail Dark Theme) | After (With Extension Enabled) |
 | :---: | :---: |
-| ![Before](images/before.png) | ![After](images/after.png) |
+| ![Before](images/before.jpg) | ![After](images/after.jpg |
 
 ## Features
 
