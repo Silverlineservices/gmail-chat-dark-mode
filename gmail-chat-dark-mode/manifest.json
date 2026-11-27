@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Dark Mode for Google Chat in Gmail",
+  "version": "1.1.0",
+  "description": "Applies a dark theme exclusively to the light embedded Google Chat pane inside Gmail.",
+  "icons": {
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chat.google.com/*"
+      ],
+      "js": ["detect-theme.js"],
+      "css": ["dark-chat.css"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

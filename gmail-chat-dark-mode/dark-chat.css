@@ -1,0 +1,17 @@
+/* Only invert chat.google.com frames that loaded with a bright background */
+html.force-chat-dark {
+  background-color: #131314 !important;
+  filter: invert(0.92) hue-rotate(180deg) !important;
+}
+
+html.force-chat-dark iframe {
+  filter: none !important;
+}
+
+html.force-chat-dark img,
+html.force-chat-dark video,
+html.force-chat-dark canvas,
+html.force-chat-dark svg[data-emoji],
+html.force-chat-dark [role="img"][style*="background-image"] {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
