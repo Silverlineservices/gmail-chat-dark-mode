@@ -1,0 +1,70 @@
+name: Bump Version & Build Extension ZIP
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump_type:
+        description: 'Version increment type'
+        required: true
+        default: 'patch'
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Bump version in manifest.json
+        id: version
+        run: |
+          NEW_VERSION=$(node -e '
+            const fs = require("fs");
+            const path = "gmail-chat-dark-mode/manifest.json";
+            const manifest = JSON.parse(fs.readFileSync(path, "utf8"));
+            const parts = manifest.version.split(".").map(Number);
+            const type = "${{ github.event.inputs.bump_type }}";
+
+            if (type === "major") {
+              parts[0] += 1; parts[1] = 0; parts[2] = 0;
+            } else if (type === "minor") {
+              parts[1] += 1; parts[2] = 0;
+            } else {
+              parts[2] += 1;
+            }
+
+            manifest.version = parts.join(".");
+            fs.writeFileSync(path, JSON.stringify(manifest, null, 2) + "\n");
+            console.log(manifest.version);
+          ')
+          echo "new_version=$NEW_VERSION" >> $GITHUB_OUTPUT
+
+      - name: Commit updated manifest.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gmail-chat-dark-mode/manifest.json
+          git commit -m "Bump version to v${{ steps.version.outputs.new_version }}"
+          git push
+
+      - name: Package Chrome Web Store ZIP
+        run: |
+          cd gmail-chat-dark-mode
+          zip -r ../gmail-chat-dark-mode-v${{ steps.version.outputs.new_version }}.zip \
+            manifest.json detect-theme.js dark-chat.css icon128.png
+
+      - name: Create GitHub Release with ZIP
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.new_version }}
+          name: v${{ steps.version.outputs.new_version }}
+          body: "Automated build for Chrome Web Store submission (`v${{ steps.version.outputs.new_version }}`)."
+          files: gmail-chat-dark-mode-v${{ steps.version.outputs.new_version }}.zip
